@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ছোটদের বাংলা ছড়ার আসর ও মজার খেলা</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri & Baloo Da 2 -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tone.js for Kids Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Baloo Da 2', 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 50%, #bae6fd 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .kids-card {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .kids-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+        .bounce-slow {
+            animation: bounceSlow 2.6s infinite ease-in-out;
+        }
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .pop-in {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .bubble-btn {
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+            transition: all 0.12s ease;
+        }
+        .bubble-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+        .active-line {
+            background-color: #fef08a;
+            color: #b91c1c;
+            transform: scale(1.05);
+            border-radius: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            box-shadow: 0 2px 8px rgba(234, 179, 8, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-800 select-none pb-12">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-amber-300 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center text-3xl shadow-md">
+                    🧸
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-rose-600 leading-tight">
+                        ছোটদের বাংলা ছড়ার খেলা
+                    </h1>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                        ছড়া পড়ো, শোনো আর মজার কুইজ খেলো!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Score & Mode Navigation -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Stars Counter -->
+                <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-400 px-3.5 py-1.5 rounded-2xl shadow-xs">
+                    <span class="text-xl">⭐</span>
+                    <span id="star-score" class="text-lg font-extrabold text-amber-800">0</span>
+                </div>
+
+                <!-- Mode Switch Buttons -->
+                <div class="flex bg-sky-100 p-1 rounded-2xl border-2 border-sky-300">
+                    <button id="nav-book-btn" onclick="switchSection('book')" class="px-3 sm:px-4 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-sky-500 text-white shadow-xs transition">
+                        📖 ছড়ার বই
+                    </button>
+                    <button id="nav-game-btn" onclick="switchSection('game')" class="px-3 sm:px-4 py-1.5 rounded-xl text-sm sm:text-base font-bold text-sky-800 hover:bg-sky-200/60 transition">
+                        🎮 ছড়ার খেলা
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 pt-6">
+
+        <!-- =============================================================== -->
+        <!-- SECTION 1: RHYMES BOOK (ছড়ার তালিকা ও পাঠশালা)                 -->
+        <!-- =============================================================== -->
+        <section id="section-book" class="space-y-6">
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button onclick="filterRhymes('all', this)" class="filter-pill bubble-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base bg-rose-500 text-white">
+                    🌈 সব ছড়া (১০টি)
+                </button>
+                <button onclick="filterRhymes('animal', this)" class="filter-pill bubble-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-amber-100">
+                    🐘 পশু-পাখি
+                </button>
+                <button onclick="filterRhymes('nature', this)" class="filter-pill bubble-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-amber-100">
+                    🌙 চাঁদ ও প্রকৃতি
+                </button>
+                <button onclick="filterRhymes('classic', this)" class="filter-pill bubble-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-amber-100">
+                    👑 সুকুমার ও রবীন্দ্রনাথ
+                </button>
+            </div>
+
+            <!-- Rhymes Grid -->
+            <div id="rhymes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Cards will be rendered here dynamically -->
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 2: INTERACTIVE RHYME QUIZ GAME (ছড়ার মজার খেলা)         -->
+        <!-- =============================================================== -->
+        <section id="section-game" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white/95 rounded-3xl border-4 border-purple-300 shadow-xl p-6 sm:p-8 text-center space-y-6 pop-in">
+                <div class="flex items-center justify-between border-b-2 border-purple-100 pb-4">
+                    <span id="quiz-progress-badge" class="px-4 py-1 bg-purple-100 text-purple-800 rounded-full text-sm font-extrabold">
+                        প্রশ্ন ১ / ১০
+                    </span>
+                    <span id="quiz-streak-badge" class="px-4 py-1 bg-emerald-100 text-emerald-800 rounded-full text-sm font-extrabold">
+                        🔥 পরপর সঠিক: 0
+                    </span>
+                </div>
+
+                <!-- Quiz Emoji Illustration -->
+                <div id="quiz-emoji" class="text-6xl sm:text-7xl bounce-slow py-2">
+                    🌙
+                </div>
+
+                <!-- Question Prompt -->
+                <div class="space-y-2">
+                    <p class="text-sm font-bold text-purple-600 uppercase tracking-wide">ছড়ার পরের লাইন বা শব্দটি কী হবে?</p>
+                    <div id="quiz-question-box" class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 text-lg sm:text-2xl font-extrabold text-slate-800 leading-relaxed">
+                        "আয় আয় চাঁদ মামা, টিপ দিয়ে যা..."
+                    </div>
+                </div>
+
+                <!-- 4 Options Grid -->
+                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                    <!-- Option buttons injected via JS -->
+                </div>
+
+                <!-- Feedback Message Box -->
+                <div id="quiz-feedback" class="hidden rounded-2xl p-4 font-bold text-base sm:text-lg"></div>
+
+                <!-- Next Question Button -->
+                <div class="pt-2">
+                    <button id="next-quiz-btn" onclick="nextQuizQuestion()" class="hidden bubble-btn w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold rounded-2xl text-lg">
+                        পরের প্রশ্ন ➡️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- RHYME READER & AUDIO PLAYER MODAL                                   -->
+    <!-- =================================================================== -->
+    <div id="rhyme-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div id="rhyme-modal-card" class="bg-white rounded-3xl border-4 border-amber-400 max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl pop-in">
+            <!-- Modal Header -->
+            <div id="modal-header-bg" class="px-6 py-4 bg-gradient-to-r from-amber-400 to-orange-500 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="modal-emoji" class="text-4xl bg-white/25 p-2 rounded-2xl">🌙</span>
+                    <div>
+                        <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold">আয় আয় চাঁদ মামা</h2>
+                        <p id="modal-author" class="text-xs sm:text-sm font-semibold text-amber-100">প্রচলিত বাংলা ছড়া</p>
+                    </div>
+                </div>
+                <button onclick="closeRhymeModal()" class="w-10 h-10 rounded-full bg-white/25 hover:bg-white/40 flex items-center justify-center text-white text-xl font-bold transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Rhyme Lines Body -->
+            <div id="modal-lines-container" class="flex-1 overflow-y-auto p-6 text-center space-y-2.5 bg-amber-50/40">
+                <!-- Rhyme lines rendered dynamically -->
+            </div>
+
+            <!-- Modal Interactive Controls -->
+            <div class="p-4 bg-white border-t-2 border-amber-200 flex flex-wrap items-center justify-center gap-3">
+                <button id="play-rhyme-btn" onclick="toggleReadAloud()" class="bubble-btn flex items-center gap-2 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold rounded-2xl text-base">
+                    <span>🔊</span>
+                    <span id="play-rhyme-text">ছড়াটি পড়ে শোনাও</span>
+                </button>
+                <button onclick="rewardReadingStar()" class="bubble-btn flex items-center gap-2 px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold rounded-2xl text-base">
+                    <span>⭐</span>
+                    <span>পড়া শেষ (+১ তারা)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0">
+        <div id="toast-msg" class="bg-slate-900 text-white px-6 py-3 rounded-full font-bold text-sm sm:text-base shadow-xl border-2 border-amber-300"></div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. BANGLA CHORA (RHYMES) DATABASE
+        // =========================================================================
+        const banglaRhymes = [
+            {
+                id: 1,
+                title: "আয় আয় চাঁদ মামা",
+                author: "প্রচলিত লোকছড়া",
+                category: "nature",
+                emoji: "🌙",
+                color: "from-indigo-500 to-purple-600",
+                cardBg: "bg-indigo-50 border-indigo-300",
+                lines: [
+                    "আয় আয় চাঁদ মামা, টিপ দিয়ে যা,",
+                    "চাঁদের কপালে চাঁদ, টিপ দিয়ে যা।",
+                    "মাছ কাটলে মুড়ো দেবো,",
+                    "ধান ভানলে কুঁড়ো দেবো,",
+                    "কালো গরুর দুধ দেবো,",
+                    "দুধ খাবার বাটি দেবো,",
+                    "চাঁদের কপালে চাঁদ, টিপ দিয়ে যা।"
+                ]
+            },
+            {
+                id: 2,
+                title: "হাট্টিমাটিম টিম",
+                author: "রোকনুজ্জামান খান (দাদাভাই)",
+                category: "animal",
+                emoji: "🥚",
+                color: "from-amber-500 to-orange-600",
+                cardBg: "bg-amber-50 border-amber-300",
+                lines: [
+                    "হাট্টিমাটিম টিম,",
+                    "তারা মাঠে পাড়ে ডিম।",
+                    "তাদের খাড়া দুটো শিং,",
+                    "তারা হাট্টিমাটিম টিম।"
+                ]
+            },
+            {
+                id: 3,
+                title: "আম পাতা জোড়া জোড়া",
+                author: "প্রচলিত লোকছড়া",
+                category: "animal",
+                emoji: "🐎",
+                color: "from-emerald-500 to-teal-600",
+                cardBg: "bg-emerald-50 border-emerald-300",
+                lines: [
+                    "আম পাতা জোড়া জোড়া,",
+                    "মারব চাবুক চড়ব ঘোড়া।",
+                    "ওরে বুবু সরে দাঁড়া,",
+                    "আসছে আমার পাগলা ঘোড়া।",
+                    "পাগলা ঘোড়া ক্ষেপেছে,",
+                    "চাবুক ছুঁড়ে মেরেছে।"
+                ]
+            },
+            {
+                id: 4,
+                title: "নোটন নোটন পায়রাগুলি",
+                author: "প্রচলিত লোকছড়া",
+                category: "animal",
+                emoji: "🕊️",
+                color: "from-sky-500 to-blue-600",
+                cardBg: "bg-sky-50 border-sky-300",
+                lines: [
+                    "নোটন নোটন পায়রাগুলি ঝোটন বেঁধেছে,",
+                    "ওপারেতে ছেলেমেয়ে নাইতে নেমেছে।",
+                    "দুই ধারে দুই রুই কাতলা ভেসে উঠেছে,",
+                    "কে দেখেছে? কে দেখেছে? দাদা দেখেছে।",
+                    "দাদার হাতে কলম ছিল ছুঁড়ে মেরেছে,",
+                    "উঃ বড্ড লেগেছে!"
+                ]
+            },
+            {
+                id: 5,
+                title: "খোকন খোকন ডাক পাড়ি",
+                author: "প্রচলিত লোকছড়া",
+                category: "nature",
+                emoji: "👶",
+                color: "from-rose-500 to-pink-600",
+                cardBg: "bg-rose-50 border-rose-300",
+                lines: [
+                    "খোকন খোকন ডাক পাড়ি,",
+                    "খোকন মোদের কার বাড়ি?",
+                    "আয় রে খোকন ঘরে আয়,",
+                    "দুধমাখা ভাত কাকে খায়!"
+                ]
+            },
+            {
+                id: 6,
+                title: "বাবুরাম সাপুড়ে",
+                author: "সুকুমার রায়",
+                category: "classic",
+                emoji: "🐍",
+                color: "from-lime-500 to-green-600",
+                cardBg: "bg-lime-50 border-lime-300",
+                lines: [
+                    "বাবুরাম সাপুড়ে,",
+                    "কোথা যাস বাপুরে?",
+                    "আয় বাবা দেখে যা,",
+                    "দুটো সাপ রেখে যা!",
+                    "যে সাপের চোখ নেই,",
+                    "শিং নেই নোখ নেই,",
+                    "ছোটে না কি হাঁটে না,",
+                    "কাউকে যে কাটে না,",
+                    "করে নাকো ফোঁসফাঁস,",
+                    "মারে নাকো ঢুঁশঢাঁশ,",
+                    "নেই কোনো উৎপাত,",
+                    "খায় শুধু দুধ ভাত—",
+                    "সেই সাপ জ্যান্ত,",
+                    "গোটা দুই আনতো,",
+                    "তেড়েমেড়ে ডান্ডা,",
+                    "করে দিই ঠান্ডা!"
+                ]
+            },
+            {
+                id: 7,
+                title: "আমাদের ছোট নদী",
+                author: "রবীন্দ্রনাথ ঠাকুর",
+                category: "classic",
+                emoji: "🏞️",
+                color: "from-cyan-500 to-blue-600",
+                cardBg: "bg-cyan-50 border-cyan-300",
+                lines: [
+                    "আমাদের ছোট নদী চলে বাঁকে বাঁকে,",
+                    "বৈশাখ মাসে তার হাঁটু জল থাকে।",
+                    "পার হয়ে যায় গরু, পার হয় গাড়ি,",
+                    "দুই ধার উঁচু তার, ঢালু তার পাড়ি।",
+                    "চিক্ চিক্ করে বালি, কোথা নাই কাদা,",
+                    "এক ধারে কাশবন ফুলে ফুলে সাদা।"
+                ]
+            },
+            {
+                id: 8,
+                title: "আতা গাছে তোতা পাখি",
+                author: "যোগীন্দ্রনাথ সরকার",
+                category: "animal",
+                emoji: "🦜",
+                color: "from-fuchsia-500 to-purple-600",
+                cardBg: "bg-fuchsia-50 border-fuchsia-300",
+                lines: [
+                    "আতা গাছে তোতা পাখি,",
+                    "ডালিম গাছে মৌ।",
+                    "এত ডাকি তবু কথা,",
+                    "কও না কেন বউ?"
+                ]
+            },
+            {
+                id: 9,
+                title: "আয় বৃষ্টি ঝেঁপে",
+                author: "প্রচলিত লোকছড়া",
+                category: "nature",
+                emoji: "🌧️",
+                color: "from-blue-500 to-indigo-600",
+                cardBg: "bg-blue-50 border-blue-300",
+                lines: [
+                    "আয় বৃষ্টি ঝেঁপে,",
+                    "ধান দেবো মেপে।",
+                    "লেবুর পাতা করমচা,",
+                    "যা বৃষ্টি ধরে যা!"
+                ]
+            },
+            {
+                id: 10,
+                title: "কাঠবেড়ালি! কাঠবেড়ালি!",
+                author: "কাজী নজরুল ইসলাম",
+                category: "classic",
+                emoji: "🐿️",
+                color: "from-orange-500 to-red-600",
+                cardBg: "bg-orange-50 border-orange-300",
+                lines: [
+                    "কাঠবেড়ালি! কাঠবেড়ালি! পেয়ারা তুমি খাও?",
+                    "গুড়-মুড়ি খাও? দুধ-ভাত খাও? বাতাবি নেবু? লাউ?",
+                    "বেড়াল-বাচ্চা? কুকুর-ছানা? তাও?—",
+                    "ডাইনি তুমি হোঁৎকা পেটুক,",
+                    "খাও একা পাও যেথায় যেটুক!"
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. QUIZ QUESTIONS DATABASE
+        // =========================================================================
+        const quizQuestions = [
+            {
+                emoji: "🌙",
+                prompt: "আয় আয় চাঁদ মামা, ________ দিয়ে যা।",
+                options: ["টিপ", "ফুল", "মিষ্টি", "জল"],
+                answer: "টিপ"
+            },
+            {
+                emoji: "🥚",
+                prompt: "হাট্টিমাটিম টিম, তারা মাঠে পাড়ে ________।",
+                options: ["ঘাস", "ডিম", "ফুল", "ফল"],
+                answer: "ডিম"
+            },
+            {
+                emoji: "🦜",
+                prompt: "আতা গাছে তোতা পাখি, ডালিম গাছে ________।",
+                options: ["বউ", "মৌ", "কাক", "টিয়া"],
+                answer: "মৌ"
+            },
+            {
+                emoji: "🐎",
+                prompt: "আম পাতা জোড়া জোড়া, মারব চাবুক চড়ব ________।",
+                options: ["হাতি", "গাড়ি", "ঘোড়া", "নৌকা"],
+                answer: "ঘোড়া"
+            },
+            {
+                emoji: "🐍",
+                prompt: "বাবুরাম সাপুড়ে, কোথা যাস ________?",
+                options: ["ঠাকুরে", "বাপুরে", "দাদুরে", "মামুরে"],
+                answer: "বাপুরে"
+            },
+            {
+                emoji: "🏞️",
+                prompt: "আমাদের ছোট নদী চলে ________ বাঁকে।",
+                options: ["সোজা", "বাঁকে", "ধীরে", "জোরে"],
+                answer: "বাঁকে"
+            },
+            {
+                emoji: "🌧️",
+                prompt: "আয় বৃষ্টি ঝেঁপে, ধান দেবো ________।",
+                options: ["মেপে", "চেপে", "রেখে", "ভেজে"],
+                answer: "মেপে"
+            },
+            {
+                emoji: "🐿️",
+                prompt: "কাঠবেড়ালি! কাঠবেড়ালি! ________ তুমি খাও?",
+                options: ["আপেল", "পেয়ারা", "কলা", "আম"],
+                answer: "পেয়ারা"
+            },
+            {
+                emoji: "🕊️",
+                prompt: "নোটন নোটন ________ ঝোটন বেঁধেছে।",
+                options: ["টিয়াগুলি", "পায়রাগুলি", "ময়নাগুলি", "হাঁসগুলি"],
+                answer: "পায়রাগুলি"
+            },
+            {
+                emoji: "👶",
+                prompt: "খোকন খোকন ডাক পাড়ি, খোকন মোদের কার ________?",
+                options: ["গাড়ি", "বাড়ি", "সাড়ি", "হাঁড়ি"],
+                answer: "বাড়ি"
+            }
+        ];
+
+        // =========================================================================
+        // 3. STATE & SOUND EFFECTS (TONE.JS)
+        // =========================================================================
+        let starScore = parseInt(localStorage.getItem('kids_chora_stars') || '0', 10);
+        let activeRhyme = null;
+        let isReading = false;
+        let readTimer = null;
+
+        let currentQuizIdx = 0;
+        let quizStreak = 0;
+        let quizAnswered = false;
+
+        function playTone(notes, duration = "8n") {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+                const now = Tone.now();
+                notes.forEach((n, idx) => {
+                    synth.triggerAttackRelease(n, duration, now + idx * 0.12);
+                });
+            } catch (e) {}
+        }
+
+        function addStars(amount) {
+            starScore += amount;
+            localStorage.setItem('kids_chora_stars', String(starScore));
+            document.getElementById('star-score').textContent = starScore;
+        }
+
+        function showKidsToast(text) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = text;
+            box.classList.remove('opacity-0');
+            box.classList.add('opacity-100');
+            setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        // =========================================================================
+        // 4. NAVIGATION & RHYME BOOK RENDERING
+        // =========================================================================
+        function switchSection(section) {
+            stopReadAloud();
+            const bookSec = document.getElementById('section-book');
+            const gameSec = document.getElementById('section-game');
+            const bookBtn = document.getElementById('nav-book-btn');
+            const gameBtn = document.getElementById('nav-game-btn');
+
+            if (section === 'book') {
+                bookSec.classList.remove('hidden');
+                gameSec.classList.add('hidden');
+                bookBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-sky-500 text-white shadow-xs transition';
+                gameBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl text-sm sm:text-base font-bold text-sky-800 hover:bg-sky-200/60 transition';
+            } else {
+                bookSec.classList.add('hidden');
+                gameSec.classList.remove('hidden');
+                gameBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl text-sm sm:text-base font-bold bg-purple-600 text-white shadow-xs transition';
+                bookBtn.className = 'px-3 sm:px-4 py-1.5 rounded-xl text-sm sm:text-base font-bold text-sky-800 hover:bg-sky-200/60 transition';
+                loadQuizQuestion();
+            }
+        }
+
+        function filterRhymes(category, btnEl) {
+            playTone(["C5", "E5"]);
+            document.querySelectorAll('.filter-pill').forEach(b => {
+                b.className = 'filter-pill bubble-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base bg-white text-slate-700 hover:bg-amber-100';
+            });
+            if (btnEl) {
+                btnEl.className = 'filter-pill bubble-btn px-4 py-2 rounded-2xl font-bold text-sm sm:text-base bg-rose-500 text-white';
+            }
+            renderRhymesGrid(category);
+        }
+
+        function renderRhymesGrid(category = 'all') {
+            const grid = document.getElementById('rhymes-grid');
+            const filtered = category === 'all'
+                ? banglaRhymes
+                : banglaRhymes.filter(r => r.category === category);
+
+            grid.innerHTML = filtered.map(rhyme => `
+                <div onclick="openRhymeModal(${rhyme.id})" class="kids-card cursor-pointer rounded-3xl border-4 ${rhyme.cardBg} p-5 shadow-md flex flex-col justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${rhyme.color} text-white flex items-center justify-center text-4xl shadow-md shrink-0">
+                            ${rhyme.emoji}
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-800 leading-snug">${rhyme.title}</h3>
+                            <p class="text-xs font-bold text-slate-500 mt-0.5">${rhyme.author}</p>
+                            <p class="text-sm text-slate-700 mt-2 font-medium line-clamp-2">
+                                "${rhyme.lines[0]}<br>${rhyme.lines[1]}"
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" class="bubble-btn w-full py-2.5 rounded-2xl bg-gradient-to-r ${rhyme.color} text-white font-extrabold text-base flex items-center justify-center gap-2">
+                        <span>📖</span>
+                        <span>পুরো ছড়া পড়ো ও শোনো</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 5. RHYME READER MODAL & KARAOKE / SPEECH READER
+        // =========================================================================
+        function openRhymeModal(rhymeId) {
+            const rhyme = banglaRhymes.find(r => r.id === rhymeId);
+            if (!rhyme) return;
+            activeRhyme = rhyme;
+            stopReadAloud();
+            playTone(["E5", "G5", "C6"]);
+
+            document.getElementById('modal-header-bg').className = `px-6 py-4 bg-gradient-to-r ${rhyme.color} text-white flex items-center justify-between`;
+            document.getElementById('modal-emoji').textContent = rhyme.emoji;
+            document.getElementById('modal-title').textContent = rhyme.title;
+            document.getElementById('modal-author').textContent = rhyme.author;
+
+            const linesBox = document.getElementById('modal-lines-container');
+            linesBox.innerHTML = rhyme.lines.map((line, idx) => `
+                <p id="rhyme-line-${idx}" class="text-xl sm:text-2xl font-bold text-slate-800 transition-all duration-300 py-1">
+                    ${line}
+                </p>
+            `).join('');
+
+            document.getElementById('rhyme-modal').classList.remove('hidden');
+        }
+
+        function closeRhymeModal() {
+            stopReadAloud();
+            document.getElementById('rhyme-modal').classList.add('hidden');
+        }
+
+        function toggleReadAloud() {
+            if (isReading) {
+                stopReadAloud();
+                return;
+            }
+            if (!activeRhyme) return;
+
+            isReading = true;
+            document.getElementById('play-rhyme-text').textContent = 'থামাও (Stop)';
+            document.getElementById('play-rhyme-btn').classList.replace('bg-emerald-500', 'bg-rose-500');
+
+            // Highlight lines step-by-step + use Web Speech API if Bengali voice is available
+            let lineIndex = 0;
+            const highlightStep = () => {
+                document.querySelectorAll('#modal-lines-container p').forEach(p => p.classList.remove('active-line'));
+                const currentEl = document.getElementById(`rhyme-line-${lineIndex}`);
+                if (currentEl) {
+                    currentEl.classList.add('active-line');
+                    currentEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(activeRhyme.lines[lineIndex]);
+                    utter.lang = 'bn-IN';
+                    utter.rate = 0.9;
+                    window.speechSynthesis.speak(utter);
+                }
+
+                lineIndex++;
+                if (lineIndex < activeRhyme.lines.length) {
+                    readTimer = setTimeout(highlightStep, 2300);
+                } else {
+                    readTimer = setTimeout(() => {
+                        stopReadAloud();
+                    }, 2200);
+                }
+            };
+
+            highlightStep();
+        }
+
+        function stopReadAloud() {
+            isReading = false;
+            if (readTimer) clearTimeout(readTimer);
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.querySelectorAll('#modal-lines-container p').forEach(p => p.classList.remove('active-line'));
+            const btn = document.getElementById('play-rhyme-btn');
+            const txt = document.getElementById('play-rhyme-text');
+            if (btn) {
+                btn.classList.remove('bg-rose-500');
+                btn.classList.add('bg-emerald-500');
+            }
+            if (txt) txt.textContent = 'ছড়াটি পড়ে শোনাও';
+        }
+
+        function rewardReadingStar() {
+            addStars(1);
+            playTone(["C5", "E5", "G5", "C6"]);
+            showKidsToast('বাহ! ছড়া পড়ার জন্য ১টি তারা ⭐ পেলে!');
+            closeRhymeModal();
+        }
+
+        // =========================================================================
+        // 6. QUIZ GAME LOGIC
+        // =========================================================================
+        function loadQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[currentQuizIdx % quizQuestions.length];
+
+            document.getElementById('quiz-progress-badge').textContent = `প্রশ্ন ${(currentQuizIdx % quizQuestions.length) + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-streak-badge').textContent = `🔥 পরপর সঠিক: ${quizStreak}`;
+            document.getElementById('quiz-emoji').textContent = q.emoji;
+            document.getElementById('quiz-question-box').textContent = `"${q.prompt}"`;
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.add('hidden');
+            document.getElementById('next-quiz-btn').classList.add('hidden');
+
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            optionsGrid.innerHTML = q.options.map(opt => `
+                <button type="button" onclick="checkQuizAnswer('${opt}', this)" class="quiz-opt-btn bubble-btn py-3.5 px-5 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 text-slate-800 font-extrabold text-lg sm:text-xl transition">
+                    ${opt}
+                </button>
+            `).join('');
+        }
+
+        function checkQuizAnswer(selected, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIdx % quizQuestions.length];
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+
+            if (selected === q.answer) {
+                btnEl.className = 'quiz-opt-btn bubble-btn py-3.5 px-5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-extrabold text-lg sm:text-xl';
+                fb.className = 'rounded-2xl p-4 font-extrabold text-base sm:text-lg bg-emerald-100 text-emerald-800 border-2 border-emerald-300';
+                fb.textContent = '🎉 দারুণ! একদম সঠিক উত্তর দিয়েছ (+২ তারা ⭐)';
+                quizStreak++;
+                addStars(2);
+                playTone(["C5", "E5", "G5", "C6"]);
+            } else {
+                btnEl.className = 'quiz-opt-btn bubble-btn py-3.5 px-5 rounded-2xl bg-rose-500 border-2 border-rose-600 text-white font-extrabold text-lg sm:text-xl';
+                fb.className = 'rounded-2xl p-4 font-extrabold text-base sm:text-lg bg-rose-100 text-rose-800 border-2 border-rose-300';
+                fb.textContent = `😊 ওহো! সঠিক উত্তরটি হবে: "${q.answer}"`;
+                quizStreak = 0;
+                playTone(["E4", "C4"], "4n");
+
+                // Highlight the right answer
+                document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                    if (b.textContent.trim() === q.answer) {
+                        b.className = 'quiz-opt-btn bubble-btn py-3.5 px-5 rounded-2xl bg-emerald-500 border-2 border-emerald-600 text-white font-extrabold text-lg sm:text-xl';
+                    }
+                });
+            }
+
+            document.getElementById('quiz-streak-badge').textContent = `🔥 পরপর সঠিক: ${quizStreak}`;
+            document.getElementById('next-quiz-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx++;
+            loadQuizQuestion();
+        }
+
+        // =========================================================================
+        // 7. INITIALIZE ON PAGE LOAD
+        // =========================================================================
+        window.onload = function () {
+            document.getElementById('star-score').textContent = starScore;
+            renderRhymesGrid('all');
+        };
+    </script>
+</body>
+</html>
